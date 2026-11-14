@@ -44,7 +44,7 @@ export const SITE: Site = {
     'I build friendly, reliable web apps and love turning messy problems into simple tools. Currently looking for my next internship.', // 1 or 2 sentences
   location: 'Waterloo, ON',
   availability: 'Open to new grad positions and full time roles', // or "" to hide the badge
-  photo: 'new headshot.jpg', // a headshot in the public/ folder, or "" to hide it
+  photo: 'New Headshot.jpg', // a headshot in the public/ folder, or "" to hide it
   resume: 'resume.pdf', // your resume as a PDF in public/ (powers the "Resume" button)
   email: 'prabhjot.c100@gmail.com', // used by the "Get in touch" and "Email me" buttons
 
