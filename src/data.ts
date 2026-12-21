@@ -39,18 +39,18 @@ import type {
 // --------------------------------------------------------------
 export const SITE: Site = {
   name: 'Prabhjot Singh Chahal',
-  headline: 'Computer Science Alumni ', // what you do, in a few words
+  headline: 'IT Engineering Intern and Computer Science Graduate', // what you do, in a few words
   pitch:
-    'I build friendly, reliable web apps and love turning messy problems into simple tools. Currently looking for my next internship.', // 1 or 2 sentences
-  location: 'Waterloo, ON',
+    'I am a forever learner who loves solving complex problems and building innovative solutions.', // 1 or 2 sentences
+  location: 'Toronto, ON',
   availability: 'Open to new grad positions and full time roles', // or "" to hide the badge
-  photo: 'New Headshot.jpg', // a headshot in the public/ folder, or "" to hide it
+  photo: 'New_Headshot.jpg', // a headshot in the public/ folder, or "" to hide it
   resume: 'resume.pdf', // your resume as a PDF in public/ (powers the "Resume" button)
   email: 'prabhjot.c100@gmail.com', // used by the "Get in touch" and "Email me" buttons
 
   // For search engines and link previews (LinkedIn, Slack, iMessage, ...)
   url: '', // your live site address once it's online, e.g. "https://yourname.dev"
-  description: 'Portfolio of Your Name: projects, experience, and how to get in touch.',
+  description: 'Portfolio of Prabhjot Singh Chahal: projects, experience, and how to get in touch.',
   socialImage: 'og-image.png', // a 1200 x 630 picture in public/ shown in link previews
   favicon: '👋', // the little icon in the browser tab: an emoji, or a file in public/ like "favicon.png"
 }
@@ -89,21 +89,21 @@ export const SOCIALS: SocialLink[] = [
 // --------------------------------------------------------------
 export const ABOUT: About = {
   paragraphs: [
-    "I'm a Computer Science Alumni who likes building things people actually use. Most of my projects start with a small annoyance in my own life and end with a tool my friends ask to borrow.",
-    "Outside of class I lead workshops for my school's computing club, and I've spent the last two summers working on internal tools and data dashboards. I'm happiest on teams that ship often and talk to their users.",
+    "I'm a Computer Science graduate who likes building things people actually use. Most of my projects start with a small annoyance in my own life and end with new tools and stories that help others.",
+    "Outside of work I'm building personal projects such as my Homelab, playing sports, and exploring nature. I also enjoy learning new skills and technologies, and sharing my knowledge with others.",
   ],
   facts: [
     { label: 'Based in', value: 'Toronto, ON' },
-    { label: 'Studying', value: 'BSc Computer Science' },
-    { label: 'Focus', value: 'Cloud Engineering & DevOps' },
+    { label: 'Studied', value: 'Honours BSc Computer Science w/ a Minor in UX Design'},
+    { label: 'Focus', value: 'Cloud Engineering & Cyber Security' },
   ],
   education: [
     {
       school: 'Wilfrid Laurier University',
-      degree: 'Bachelor of Science in Computer Science',
+      degree: 'Bachelor of Science Honours Computer Science with a Minor in UX Design',
       location: 'Waterloo, ON',
       dates: '2021 to 2026',
-      details: ['Courses: Data Structures & Algorithms, AI, Operating Systems, Databases I'],
+      details: ['Courses: Data Structures & Algorithms, AI, Operating Systems, Databases'],
     },
   ],
 }
@@ -113,9 +113,10 @@ export const ABOUT: About = {
 // Group them however makes sense. Each skill becomes a small tag.
 // --------------------------------------------------------------
 export const SKILLS: SkillGroup[] = [
-  { group: 'Languages', skills: ['TypeScript', 'JavaScript', 'Java', 'SQL', 'HTML & CSS'] },
-  { group: 'Frameworks & tools', skills: ['React', 'Node.js', 'Vite', 'Git', 'PostgreSQL', 'Figma'] },
-  { group: 'Professional', skills: ['Public speaking', 'Project management', 'Technical writing', 'Mentoring'] },
+  { group: 'Security & Identity', skills: ['IAM', 'Entra ID (SSO)', 'RBAC', 'Least privilege', 'Endpoint compliance', 'SSH key auth', 'VPN'] },
+  { group: 'Cloud & Infrastructure', skills: ['Microsoft Azure', 'Microsoft 365', 'Docker', 'Linux (Ubuntu)', 'DHCP', 'NetworkManager'] },
+  { group: 'Automation & ITSM', skills: ['Ansible', 'Azure DevOps', 'n8n', 'Microsoft Intune', 'Jamf', 'ServiceNow'] },
+  { group: 'Languages & Tools', skills: ['Python', 'PowerShell', 'Java', 'C', 'SQL', 'JavaScript', 'R', 'Microsoft Word', 'Excel', 'PowerPoint'] },
 ]
 
 // --------------------------------------------------------------
@@ -132,32 +133,36 @@ export const EXPERIENCE: Job[] = [
   {
     role: 'IT Engineering Intern',
     organization: 'Terrestrial Energy',
-    link: 'https://example.com',
-    location: 'Oakville, ON (hybrid)',
+    location: 'Oakville, ON',
     dates: 'Jan 2026 to Present',
     points: [
-      'Built a React dashboard that cut weekly reporting time from 3 hours to 20 minutes',
-      'Wrote API tests that caught 12 bugs before release',
+      'Rolled out Claude, an enterprise AI platform, to 100+ employees with 80-85% adoption at launch by automating access and permission provisioning with Ansible and providing onsite support.',
+      'Supported audit and compliance readiness for $1M+ in enterprise IT assets by managing asset lifecycle and inventory in ServiceNow and reviewing NIST guidance ahead of a scheduled audit.',
+      'Enforced endpoint security policies and device compliance across 150+ devices by automating deployment, configuration, and software distribution with Microsoft Intune and Jamf.',
+      'Maintained zero downtime during a Microsoft tenant migration by validating identity and access management (IAM) controls in Entra ID, including SSO, trusted devices, and license provisioning.',
+      'Reduced manual effort by automating repetitive IT tasks with Python and PowerShell, and documented processes in ServiceNow KB articles and user guides.',
     ],
-    tech: ['React', 'TypeScript', 'Node.js'],
+    tech: ['Ansible', 'Entra ID', 'Microsoft Azure', 'Microsoft Intune', 'Jamf', 'Python', 'PowerShell', 'ServiceNow'],
   },
   {
-    role: 'Workshop Lead',
-    organization: 'Your School Computing Club',
-    location: 'Waterloo, ON',
-    dates: 'Sep 2025 to Present',
+    role: 'IT Support Specialist',
+    organization: 'Cloud Infra Sec Solutions',
+    location: 'Brampton, ON',
+    dates: 'May 2024 to Aug 2024',
     points: [
-      'Planned and taught 8 beginner web development workshops for 40+ students each',
-      'Grew club membership by 35% in one term',
+      'Resolved 50+ technical support requests while maintaining a 90% customer satisfaction rating.',
+      'Accelerated response to a phishing campaign by correlating 5 tickets within 10 minutes, escalating to the security team, and issuing a company-wide advisory within 30 minutes.'
     ],
+    tech: ['Incident Response', 'Troubleshooting', 'ITSM'],
   },
   {
-    role: 'Data Analyst Intern',
-    organization: 'Another Organization',
-    location: 'Remote',
-    dates: 'May 2025 to Aug 2025',
-    points: ['Cleaned and analysed survey data from 2,000 customers and presented findings to the leadership team'],
-    tech: ['SQL', 'Excel'],
+    role: 'Director of Events',
+    organization: 'Laurier Computing Society',
+    location: 'Waterloo, ON',
+    dates: 'Jan 2025 to Dec 2025',
+    points: [
+      'Planned and executed tech events for 200+ attendees, from logistics through day-of operations.',
+    ],
   },
 ]
 
@@ -172,36 +177,21 @@ export const EXPERIENCE: Job[] = [
 // --------------------------------------------------------------
 export const PROJECTS: Project[] = [
   {
-    title: 'Study Buddy',
-    year: '2026',
+    title: 'Hospital Discharge & Follow-Up Agent',
+    year: '2025',
     description:
-      'A study planner that turns a course outline into a week-by-week schedule. Used by 300+ students during exam season.',
-    image: 'project.png',
-    tags: ['React', 'TypeScript', 'Supabase'],
-    live: 'https://example.com',
-    source: 'https://github.com/your-username/study-buddy',
+      'A multi-agent AI decision-support system that streamlines patient discharge by drafting summaries, simplifying medical instructions, and scheduling follow-ups. Built with privacy and security by design: role-based access controls (MD, RN, Clerk), audit logging, and a Gatekeeper Agent as an AI guardrail, aligned with PHIPA/HIPAA. n8n workflows queue automated SMS and email reminders to cut clinician admin work and improve patient communication.',
+    tags: ['Python', 'JavaScript', 'HTML/CSS', 'MySQL', 'n8n', 'Multi-agent AI'],
+    // source: 'https://github.com/Prabhjot-Chahal/REPO-NAME', // add if the repo is public
     featured: true,
   },
   {
-    title: 'Campus Eats Map',
-    year: '2025',
-    description: 'An interactive map of cheap food near campus, with filters for price, hours and dietary needs.',
-    tags: ['JavaScript', 'Leaflet', 'Open data'],
-    live: 'https://example.com',
-    source: 'https://github.com/your-username/campus-eats',
-  },
-  {
-    title: 'Budget Bot',
-    year: '2025',
-    description: 'A chat bot that sorts your bank transactions into categories and sends a weekly spending summary.',
-    tags: ['Node.js', 'SQL'],
-    source: 'https://github.com/your-username/budget-bot',
-  },
-  {
-    title: 'Research Poster: Transit Delays',
-    year: '2024',
-    description: 'Analysed a year of city bus data to find which routes are late most often, and why.',
-    tags: ['Data analysis', 'Research'],
+    title: 'Secure HomeLab Server',
+    year: '2026',
+    description:
+      'A hardened, fully headless Ubuntu server. SSH uses key-based authentication only, with password logins turned off. A self-hosted Docker service (Navidrome) is reachable from my phone over an encrypted Tailscale (WireGuard) VPN, with no ports exposed to the internet. Separate admin and standard accounts enforce least privilege. I also restored lost IPv4 connectivity by fixing a misconfigured NetworkManager profile and removing conflicting netplan profiles, then set a DHCP reservation so the server keeps a stable IP across reboots.',
+    tags: ['Ubuntu Linux', 'SSH', 'Docker', 'Tailscale VPN', 'NetworkManager', 'RBAC'],
+    // source: 'https://github.com/Prabhjot-Chahal/REPO-NAME', // add if you have a write-up or repo
   },
 ]
 
@@ -212,35 +202,37 @@ export const PROJECTS: Project[] = [
 
 // Certifications and awards. "link" is optional.
 export const CERTIFICATIONS: Certification[] = [
-  { name: 'AWS Certified Cloud Practitioner', issuer: 'Amazon Web Services', year: '2026', link: 'https://example.com' },
-  { name: 'Hackathon Winner, Best Use of Data', issuer: 'Your City Hacks', year: '2025' },
+  { name: 'CompTIA Security+', issuer: 'CompTIA', year: 'In progress' },
+  { name: 'Microsoft Certified: Azure Fundamentals (AZ-900)', issuer: 'Microsoft', year: '2026' },
+  { name: 'Microsoft Certified: Azure AI Fundamentals (AI-900)', issuer: 'Microsoft', year: '2026' },
+  { name: 'Jamf Certified Associate', issuer: 'Jamf', year: '2026' },
 ]
 
 // Quotes from professors, managers, or teammates.
 // Always ask permission before quoting someone.
 export const TESTIMONIALS: Testimonial[] = [
-  {
-    quote: 'Your Name picked up our codebase in a week and shipped features our users still talk about.',
-    name: 'Manager Name',
-    role: 'Engineering Manager, Company Name',
-  },
-  {
-    quote: 'One of the clearest communicators in my class. Their final project was a highlight of the term.',
-    name: 'Professor Name',
-    role: 'Professor, Your University',
-  },
+  // {
+  //   quote: 'Your Name picked up our codebase in a week and shipped features our users still talk about.',
+  //   name: 'Manager Name',
+  //   role: 'Engineering Manager, Company Name',
+  // },
+  // {
+  //   quote: 'One of the clearest communicators in my class. Their final project was a highlight of the term.',
+  //   name: 'Professor Name',
+  //   role: 'Professor, Your University',
+  // },
 ]
 
 // Articles, talks, research posters, podcasts, or videos. "link" is optional.
 export const WRITING: Writing[] = [
-  {
-    title: 'What I learned shipping my first app to real users',
-    type: 'Article',
-    venue: 'Personal blog',
-    date: 'Mar 2026',
-    link: 'https://example.com',
-  },
-  { title: 'Intro to React for absolute beginners', type: 'Talk', venue: 'Computing Club workshop', date: 'Oct 2025' },
+  // {
+  //   title: 'What I learned shipping my first app to real users',
+  //   type: 'Article',
+  //   venue: 'Personal blog',
+  //   date: 'Mar 2026',
+  //   link: 'https://example.com',
+  // },
+  // { title: 'Intro to React for absolute beginners', type: 'Talk', venue: 'Computing Club workshop', date: 'Oct 2025' },
 ]
 
 // --------------------------------------------------------------
@@ -250,5 +242,5 @@ export const WRITING: Writing[] = [
 export const CONTACT: Contact = {
   heading: "Let's work together",
   message:
-    "I'm looking for internships and new-grad roles in software development. The best way to reach me is by email, and I usually reply within a day.",
+    "I'm looking for new-grad & full-time roles in cloud development and cyber security. The best way to reach me is by email, but you can also connect on LinkedIn.",
 }
