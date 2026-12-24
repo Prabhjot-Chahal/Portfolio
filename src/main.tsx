@@ -5,7 +5,7 @@ import App from './App.tsx'
 import { THEME } from './data.ts'
 import { applyTheme } from './lib/theme.ts'
 
-// Your accent colours and font come from THEME in data.ts
+// Your brick colours come from THEME in data.ts
 applyTheme(THEME)
 
 createRoot(document.getElementById('root')!).render(

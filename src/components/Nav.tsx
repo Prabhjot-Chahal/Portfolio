@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import type { ColorMode } from '../lib/theme.ts'
 import { useActiveSection, useScrolled } from '../lib/scroll.ts'
+import { SITE } from '../data.ts'
+import { asset } from '../lib/assets.ts'
+import { BrickLogo } from './Bricks.tsx'
 import { Icon } from './Icon.tsx'
 
 export type NavItem = { id: string; label: string }
@@ -8,15 +11,17 @@ export type NavItem = { id: string; label: string }
 type NavProps = {
   name: string
   items: NavItem[]
+  /** Every section on the page, so the highlight clears on the ones that aren't in the menu. */
+  sections: string[]
   mode: ColorMode
   onToggleMode: () => void
 }
 
 /** The menu bar that stays at the top of the screen. */
-export function Nav({ name, items, mode, onToggleMode }: NavProps) {
+export function Nav({ name, items, sections, mode, onToggleMode }: NavProps) {
   const [open, setOpen] = useState(false)
   const scrolled = useScrolled()
-  const active = useActiveSection(items.map((item) => item.id))
+  const active = useActiveSection(sections)
 
   // Close the phone menu with the Escape key
   useEffect(() => {
@@ -31,8 +36,8 @@ export function Nav({ name, items, mode, onToggleMode }: NavProps) {
   return (
     <header className={`nav ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
       <div className="container nav-inner">
-        <a className="nav-brand" href="#top" onClick={() => setOpen(false)}>
-          {name}
+        <a className="nav-brand" href="#top" aria-label={`${name}, back to top`} onClick={() => setOpen(false)}>
+          <BrickLogo />
         </a>
 
         <nav id="site-menu" className="nav-menu" aria-label="Main">
@@ -53,6 +58,11 @@ export function Nav({ name, items, mode, onToggleMode }: NavProps) {
         </nav>
 
         <div className="nav-actions">
+          {SITE.resume && (
+            <a className="button button-red" href={asset(SITE.resume)} download>
+              Download resume
+            </a>
+          )}
           <button
             type="button"
             className="icon-button"

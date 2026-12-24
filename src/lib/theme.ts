@@ -6,18 +6,23 @@ export type ColorMode = 'light' | 'dark'
 /** Where the visitor's light/dark choice is saved in their browser. */
 export const STORAGE_KEY = 'portfolio-theme'
 
-const FONTS: Record<Theme['font'], string> = {
-  sans: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
-  serif: 'Charter, "Bitstream Charter", "Iowan Old Style", Georgia, Cambria, serif',
-  mono: 'ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace',
+/** Black or white, whichever is easier to read on the given hex colour. */
+function textOn(hex: string): string {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+  })
+  const light = 0.2126 * r + 0.7152 * g + 0.0722 * b
+  return 1.05 / (light + 0.05) >= 4.5 ? '#ffffff' : '#111111'
 }
 
-/** Puts the accent colours and font from data.ts onto the page as CSS variables (see index.css). */
+/** Puts the brick colours from data.ts onto the page as CSS variables (see index.css). */
 export function applyTheme(theme: Theme) {
   const root = document.documentElement.style
-  root.setProperty('--accent-light', theme.accent)
-  root.setProperty('--accent-dark', theme.accentDark || theme.accent)
-  root.setProperty('--font', FONTS[theme.font] ?? FONTS.sans)
+  theme.bricks.forEach((colour, i) => {
+    root.setProperty(`--brick-${i + 1}`, colour)
+    root.setProperty(`--on-brick-${i + 1}`, textOn(colour))
+  })
 }
 
 function systemMode(): ColorMode {

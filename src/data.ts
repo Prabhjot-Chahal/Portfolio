@@ -52,18 +52,16 @@ export const SITE: Site = {
   url: 'https://prabhjotchahal.vercel.app', // your live site address once it's online, e.g. "https://yourname.dev"
   description: 'Portfolio of Prabhjot Singh Chahal: projects, experience, and how to get in touch.',
   socialImage: 'og-image.png', // a 1200 x 630 picture in public/ shown in link previews
-  favicon: '👋', // the little icon in the browser tab: an emoji, a file in public/ like "favicon.png", or "" for none
+  favicon: 'favicon.svg', // the little icon in the browser tab: an emoji, a file in public/ like "favicon.png", or "" for none
 }
 
 // --------------------------------------------------------------
 // 2. YOUR LOOK
-// Colours are hex codes. Pick one you like at https://coolors.co
+// Colours are hex codes. Pick ones you like at https://coolors.co
 // --------------------------------------------------------------
 export const THEME: Theme = {
-  accent: '#0077B6', // buttons, links and highlights in light mode
-  accentDark: '#00A0E0', // the colour for dark mode (a brighter shade is easier to read on black)
+  bricks: ['#FFD02E', '#2F6FE0', '#1FA35B', '#D62B22'], // one colour per step, in order. The text on them turns black or white by itself
   mode: 'system', // "system" follows the visitor's device, or force "light" / "dark"
-  font: 'sans', // "sans", "serif", or "mono"
 }
 
 // --------------------------------------------------------------
@@ -94,8 +92,6 @@ export const ABOUT: About = {
     "Outside of work I'm building personal projects such as my Homelab, playing sports, and exploring nature. I also enjoy learning new skills and technologies, and sharing my knowledge with others.",
   ],
   facts: [
-    { label: 'Based in', value: 'Toronto, ON' },
-    { label: 'Studied', value: 'Honours BSc Computer Science w/ a Minor in UX Design'},
     { label: 'Focus', value: 'Cloud Engineering & Cyber Security' },
   ],
   education: [
@@ -118,7 +114,7 @@ export const SKILLS: SkillGroup[] = [
   { group: 'Security & Identity', skills: ['IAM', 'Entra ID (SSO)', 'RBAC', 'Least privilege', 'Endpoint compliance', 'SSH key auth', 'VPN'] },
   { group: 'Cloud & Infrastructure', skills: ['Microsoft Azure', 'Microsoft 365', 'Docker', 'Linux (Ubuntu)', 'DHCP', 'NetworkManager'] },
   { group: 'Automation & ITSM', skills: ['Ansible', 'Azure DevOps', 'n8n', 'Microsoft Intune', 'Jamf', 'ServiceNow'] },
-  { group: 'Languages & Tools', skills: ['Python', 'PowerShell', 'Java', 'C', 'SQL', 'JavaScript', 'R', 'Microsoft Word', 'Excel', 'PowerPoint'] },
+  { group: 'Languages & Tools', skills: ['Python', 'PowerShell', 'Java', 'C', 'SQL', 'JavaScript', 'R'] },
 ]
 
 // --------------------------------------------------------------
@@ -129,7 +125,9 @@ export const SKILLS: SkillGroup[] = [
 // Write each point like this:  action verb + what you did + result.
 // Example: "Organized a 40-person workshop, with 90% positive feedback"
 // Include jobs, internships, volunteering, and leadership roles.
-// "link" and "tech" are optional. Delete those lines if you don't need them.
+// "link", "tech" and "highlights" are optional. Delete those lines if you don't need them.
+// "highlights" are phrases from your points to show in bold. Copy them exactly.
+// Steps on the page are numbered from oldest to newest, starting with your education.
 // --------------------------------------------------------------
 export const EXPERIENCE: Job[] = [
   {
@@ -144,7 +142,18 @@ export const EXPERIENCE: Job[] = [
       'Maintained zero downtime during a Microsoft tenant migration by validating identity and access management (IAM) controls in Entra ID, including SSO, trusted devices, and license provisioning.',
       'Reduced manual effort by automating repetitive IT tasks with Python and PowerShell, and documented processes in ServiceNow KB articles and user guides.',
     ],
+    highlights: ['100+ employees', '80-85% adoption', '$1M+', '150+ devices', 'zero downtime'],
     tech: ['Ansible', 'Entra ID', 'Microsoft Azure', 'Microsoft Intune', 'Jamf', 'Python', 'PowerShell', 'ServiceNow'],
+  },
+  {
+    role: 'Director of Events',
+    organization: 'Laurier Computing Society',
+    location: 'Waterloo, ON',
+    dates: 'Jan 2025 to Dec 2025',
+    points: [
+      'Planned and executed tech events for 200+ attendees, from logistics through day-of operations.',
+    ],
+    highlights: ['200+ attendees'],
   },
   {
     role: 'IT Support Specialist',
@@ -155,16 +164,8 @@ export const EXPERIENCE: Job[] = [
       'Resolved 50+ technical support requests while maintaining a 90% customer satisfaction rating.',
       'Accelerated response to a phishing campaign by correlating 5 tickets within 10 minutes, escalating to the security team, and issuing a company-wide advisory within 30 minutes.'
     ],
+    highlights: ['50+ technical support requests', '90% customer satisfaction', 'within 10 minutes', 'within 30 minutes'],
     tech: ['Incident Response', 'Troubleshooting', 'ITSM'],
-  },
-  {
-    role: 'Director of Events',
-    organization: 'Laurier Computing Society',
-    location: 'Waterloo, ON',
-    dates: 'Jan 2025 to Dec 2025',
-    points: [
-      'Planned and executed tech events for 200+ attendees, from logistics through day-of operations.',
-    ],
   },
 ]
 
@@ -172,29 +173,42 @@ export const EXPERIENCE: Job[] = [
 // 7. PROJECTS
 // Show your best 3 to 6. For each, say the problem, what you did,
 // and the outcome. "tags" are the tools or topics you used.
-// - image:    a picture in public/ (a 16:9 screenshot works best). Leave it
-//             out and a coloured banner with the title is shown instead.
+// - summary:  one sentence on what it is. points: the details, one per line.
+// - workflow: optional steps, drawn as a diagram.
+// - image:    a picture in public/ (a 16:9 screenshot works best). Optional.
 // - imageAlt: a short description of the picture for screen readers.
 // - live:     a link to try it. source: a link to the code. Both optional.
-// - featured: true puts it first, in a bigger card. Use it for 1 or 2.
 // --------------------------------------------------------------
 export const PROJECTS: Project[] = [
   {
     title: 'Hospital Discharge & Follow-Up Agent',
     year: '2025',
-    description:
-      'A multi-agent AI decision-support system that streamlines patient discharge by drafting summaries, simplifying medical instructions, and scheduling follow-ups. Built with privacy and security by design: role-based access controls (MD, RN, Clerk), audit logging, and a Gatekeeper Agent as an AI guardrail, aligned with PHIPA/HIPAA. n8n workflows queue automated SMS and email reminders to cut clinician admin work and improve patient communication.',
-    image: 'projects/hospital-discharge.jpg', // stand-in stock photo (Vitaly Gariev, Unsplash). Swap for a real screenshot.
-    imageAlt: 'A doctor showing a patient information on a tablet',
+    summary: 'A multi-agent AI decision-support system that streamlines patient discharge by drafting summaries, simplifying medical instructions, and scheduling follow-ups.',
+    points: [
+      'Built with privacy and security by design: role-based access controls (MD, RN, Clerk) and audit logging, aligned with PHIPA/HIPAA.',
+      'n8n workflows queue automated email and simulated SMS reminders, designed to reduce clinician administrative workload and improve patient communication.',
+    ],
+    // Drawn as a row of labelled bricks instead of a picture. "loop" adds a "go back" note.
+    workflow: [
+      { label: 'Simplify the instructions' },
+      { label: 'Check the reading grade', loop: 'Too hard to read? Simplify again' },
+      { label: 'Clinician approves or rejects' },
+      { label: 'Queue email and SMS' },
+      { label: 'Save to the audit log' },
+    ],
     tags: ['Python', 'JavaScript', 'HTML/CSS', 'MySQL', 'n8n', 'Multi-agent AI'],
     // source: 'https://github.com/Prabhjot-Chahal/REPO-NAME', // add if the repo is public
-    featured: true,
   },
   {
     title: 'Secure HomeLab Server',
     year: '2026',
-    description:
-      'A hardened, fully headless Ubuntu server. SSH uses key-based authentication only, with password logins turned off. A self-hosted Docker service (Navidrome) is reachable from my phone over an encrypted Tailscale (WireGuard) VPN, with no ports exposed to the internet. Separate admin and standard accounts enforce least privilege. I also restored lost IPv4 connectivity by fixing a misconfigured NetworkManager profile and removing conflicting netplan profiles, then set a DHCP reservation so the server keeps a stable IP across reboots.',
+    summary: 'A hardened, fully headless Ubuntu server.',
+    points: [
+      'SSH uses key-based authentication only, with password logins turned off.',
+      'A self-hosted Docker service (Navidrome) is reachable from my phone over an encrypted Tailscale (WireGuard) VPN, with no ports exposed to the internet.',
+      'Separate admin and standard accounts enforce least privilege.',
+      'I also restored lost IPv4 connectivity by fixing a misconfigured NetworkManager profile and removing conflicting netplan profiles, then set a DHCP reservation so the server keeps a stable IP across reboots.',
+    ],
     image: 'projects/homelab-substreamer.jpg',
     imageAlt: 'The Substreamer mobile app streaming music from my home server',
     tags: ['Ubuntu Linux', 'SSH', 'Docker', 'Tailscale VPN', 'NetworkManager', 'RBAC'],
@@ -210,11 +224,11 @@ export const PROJECTS: Project[] = [
 // Certifications and awards. "link" and "badge" (a picture in public/) are optional.
 // Without a badge, a medal icon is shown.
 export const CERTIFICATIONS: Certification[] = [
-  // The Security+ badge says "CERTIFIED", so once you pass, add:  badge: 'badges/security-plus.png'
-  { name: 'CompTIA Security+', issuer: 'CompTIA', year: 'In progress' },
   { name: 'Microsoft Certified: Azure Fundamentals (AZ-900)', issuer: 'Microsoft', year: '2026', badge: 'badges/az-900.png' },
   { name: 'Microsoft Certified: Azure AI Fundamentals (AI-900)', issuer: 'Microsoft', year: '2026', badge: 'badges/ai-900.png' },
   { name: 'Jamf Certified Associate', issuer: 'Jamf', year: '2026', badge: 'badges/jamf-associate.png' },
+  // The Security+ badge says "CERTIFIED", so once you pass, add:  badge: 'badges/security-plus.png'
+  { name: 'CompTIA Security+', issuer: 'CompTIA', year: 'In progress' },
 ]
 
 // Quotes from professors, managers, or teammates.
@@ -251,5 +265,5 @@ export const WRITING: Writing[] = [
 export const CONTACT: Contact = {
   heading: "Let's work together",
   message:
-    "I'm looking for new-grad & full-time roles in cloud development and cyber security. The best way to reach me is by email, but you can also connect on LinkedIn.",
+    "I'm looking for new-grad & full-time roles in cloud engineering and cyber security. The best way to reach me is by email, but you can also connect on LinkedIn.",
 }

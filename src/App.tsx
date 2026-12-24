@@ -22,7 +22,6 @@ import {
 } from './data.ts'
 import { Nav } from './components/Nav.tsx'
 import { useColorMode } from './lib/theme.ts'
-import { useScrollReveal } from './lib/scroll.ts'
 import { About } from './sections/About.tsx'
 import { Certifications } from './sections/Certifications.tsx'
 import { Contact } from './sections/Contact.tsx'
@@ -43,19 +42,18 @@ type SectionEntry = {
 }
 
 const SECTIONS: SectionEntry[] = [
-  { id: 'about', label: 'About', show: ABOUT.paragraphs.length > 0 || ABOUT.education.length > 0, inMenu: true, Component: About },
-  { id: 'skills', label: 'Skills', show: SKILLS.length > 0, inMenu: false, Component: Skills },
   { id: 'experience', label: 'Experience', show: EXPERIENCE.length > 0, inMenu: true, Component: Experience },
   { id: 'projects', label: 'Projects', show: PROJECTS.length > 0, inMenu: true, Component: Projects },
-  { id: 'awards', label: 'Awards', show: CERTIFICATIONS.length > 0, inMenu: false, Component: Certifications },
+  { id: 'skills', label: 'Skills', show: SKILLS.length > 0, inMenu: true, Component: Skills },
+  { id: 'certifications', label: 'Certifications', show: CERTIFICATIONS.length > 0, inMenu: false, Component: Certifications },
   { id: 'testimonials', label: 'Testimonials', show: TESTIMONIALS.length > 0, inMenu: false, Component: Testimonials },
   { id: 'writing', label: 'Writing', show: WRITING.length > 0, inMenu: false, Component: Writing },
+  { id: 'about', label: 'About', show: ABOUT.paragraphs.length > 0 || ABOUT.education.length > 0, inMenu: true, Component: About },
   { id: 'contact', label: 'Contact', show: true, inMenu: true, Component: Contact },
 ]
 
 export default function App() {
   const { mode, toggle } = useColorMode(THEME.mode)
-  useScrollReveal()
 
   const visible = SECTIONS.filter((s) => s.show)
   const menu = visible.filter((s) => s.inMenu).map(({ id, label }) => ({ id, label }))
@@ -65,7 +63,7 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Nav name={SITE.name} items={menu} mode={mode} onToggleMode={toggle} />
+      <Nav name={SITE.name} items={menu} sections={['top', ...visible.map((s) => s.id)]} mode={mode} onToggleMode={toggle} />
       <main id="main" tabIndex={-1}>
         <Hero />
         {visible.map(({ id, Component }) => (

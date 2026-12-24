@@ -6,7 +6,7 @@ const TYPE_ICONS: Record<string, IconName> = { Article: 'article', Talk: 'mic', 
 
 export function Writing() {
   return (
-    <Section id="writing" eyebrow="Writing & talks" title="Things I've shared">
+    <Section id="writing" title="Things I've shared">
       <ul className="writing-list">
         {WRITING.map((item) => {
           const content = (
@@ -23,7 +23,7 @@ export function Writing() {
             </>
           )
           return (
-            <li key={item.title} className="reveal">
+            <li key={item.title}>
               {item.link ? (
                 <a className="writing-item" href={item.link} target="_blank" rel="noopener noreferrer">
                   {content}

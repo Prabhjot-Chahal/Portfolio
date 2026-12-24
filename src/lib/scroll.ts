@@ -1,50 +1,33 @@
 import { useEffect, useState } from 'react'
 
-/** Fades sections in as you scroll to them. Anything with class="reveal" gets it. */
-export function useScrollReveal() {
-  useEffect(() => {
-    const items = document.querySelectorAll<HTMLElement>('.reveal:not(.is-visible)')
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced || !('IntersectionObserver' in window)) {
-      items.forEach((el) => el.classList.add('is-visible'))
-      return
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible')
-            observer.unobserve(entry.target)
-          }
-        }
-      },
-      { rootMargin: '0px 0px -10% 0px', threshold: 0.1 },
-    )
-    items.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
-  }, [])
-}
-
-/** Returns the id of the section currently in the middle of the screen, to highlight it in the menu. */
+/**
+ * Returns the id of the section you're reading: the last one whose top has
+ * passed the upper third of the screen. Pass the ids in the order they appear.
+ */
 export function useActiveSection(ids: string[]) {
   const [active, setActive] = useState('')
   const key = ids.join(',')
 
   useEffect(() => {
-    if (!('IntersectionObserver' in window)) return
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id)
-        }
-      },
-      { rootMargin: '-45% 0px -50% 0px' },
-    )
-    for (const id of key.split(',')) {
-      const el = id && document.getElementById(id)
-      if (el) observer.observe(el)
+    const update = () => {
+      const { innerHeight, scrollY } = window
+      // At the very bottom the last section counts, even if it is too short to reach the line
+      const atEnd = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2
+      const line = atEnd ? innerHeight : innerHeight * 0.3
+      let current = ''
+      for (const id of key.split(',')) {
+        const el = id && document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= line) current = id
+      }
+      setActive(current)
     }
-    return () => observer.disconnect()
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
   }, [key])
 
   return active

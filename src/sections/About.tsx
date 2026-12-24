@@ -1,61 +1,43 @@
-import { ABOUT } from '../data.ts'
-import { Icon } from '../components/Icon.tsx'
+import { ABOUT, SITE } from '../data.ts'
 import { Section } from '../components/Section.tsx'
+import { BrickStack } from '../components/Bricks.tsx'
 import { asset } from '../lib/assets.ts'
+import { schoolStep } from '../lib/steps.ts'
 
 export function About() {
   return (
-    <Section id="about" eyebrow="About" title="A little about me">
-      <div className="about-grid">
-        <div className="about-main">
-          <div className="about-text reveal">
-            {ABOUT.paragraphs.map((p) => (
-              <p key={p}>{p}</p>
+    <Section id="about" title="A little about me" ground="sky">
+      <div className="about">
+        <div className="about-text">
+          {SITE.pitch && <p className="lead">{SITE.pitch}</p>}
+          {ABOUT.paragraphs.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+          {ABOUT.facts.map((fact) => (
+            <p key={fact.label} className="fact">
+              {fact.label}: <strong>{fact.value}</strong>
+            </p>
+          ))}
+        </div>
+        {ABOUT.education.map((school, i) => (
+          <div key={school.school} className="school">
+            <div className="school-step">
+              <span className="numeral" aria-hidden="true">
+                {schoolStep(i)}
+              </span>
+              <BrickStack count={schoolStep(i)} active={schoolStep(i)} />
+            </div>
+            {school.logo && <img src={asset(school.logo)} alt="" width={576} height={173} loading="lazy" />}
+            <h3>{school.school}</h3>
+            <p>{school.degree}</p>
+            <p className="meta">{[school.dates, school.location].filter(Boolean).join(', ')}</p>
+            {school.details?.map((d) => (
+              <p key={d} className="meta">
+                {d}
+              </p>
             ))}
           </div>
-
-          {ABOUT.education.length > 0 && (
-            <div className="education reveal">
-              <h3 className="education-heading">Education</h3>
-              <ul className="education-list">
-                {ABOUT.education.map((school) => (
-                  <li key={`${school.school}-${school.dates}`} className="education-item">
-                    {school.logo ? (
-                      <img className="education-logo" src={asset(school.logo)} alt="" />
-                    ) : (
-                      <span className="card-icon" aria-hidden="true">
-                        <Icon name="graduation" />
-                      </span>
-                    )}
-                    <div>
-                      <p className="education-school">{school.school}</p>
-                      <p className="card-subtitle">{school.degree}</p>
-                      <p className="card-meta">{[school.dates, school.location].filter(Boolean).join('  ·  ')}</p>
-                      {school.details && school.details.length > 0 && (
-                        <ul className="card-list">
-                          {school.details.map((d) => (
-                            <li key={d}>{d}</li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-
-        {ABOUT.facts.length > 0 && (
-          <dl className="facts reveal">
-            {ABOUT.facts.map((fact) => (
-              <div key={fact.label} className="fact">
-                <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
+        ))}
       </div>
     </Section>
   )

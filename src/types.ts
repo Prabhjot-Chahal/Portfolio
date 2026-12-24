@@ -23,10 +23,8 @@ export type Site = {
 }
 
 export type Theme = {
-  accent: string
-  accentDark: string
+  bricks: string[]
   mode: 'system' | 'light' | 'dark'
-  font: 'sans' | 'serif' | 'mono'
 }
 
 export type SocialLink = { label: string; url: string; icon: LinkIcon }
@@ -43,19 +41,23 @@ export type Job = {
   location?: string
   dates: string
   points: string[]
+  highlights?: string[]
   tech?: string[]
 }
+
+export type WorkflowStep = { label: string; loop?: string }
 
 export type Project = {
   title: string
   year: string
-  description: string
+  summary: string
+  points?: string[]
+  workflow?: WorkflowStep[]
   image?: string
   imageAlt?: string
   tags: string[]
   live?: string
   source?: string
-  featured?: boolean
 }
 
 export type School = {

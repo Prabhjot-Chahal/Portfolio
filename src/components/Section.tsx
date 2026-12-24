@@ -1,23 +1,13 @@
 import type { ReactNode } from 'react'
 
-type SectionProps = {
-  id: string
-  eyebrow: string
-  title: string
-  intro?: string
-  children: ReactNode
-}
+type SectionProps = { id: string; title: string; ground?: 'sky' | 'page'; children: ReactNode }
 
-/** One section of the page, with a small label, a heading, and its content. */
-export function Section({ id, eyebrow, title, intro, children }: SectionProps) {
+/** One page of the booklet: a heading and its content, on a sky or white ground. */
+export function Section({ id, title, ground = 'page', children }: SectionProps) {
   return (
-    <section id={id} className="section" aria-labelledby={`${id}-title`}>
+    <section id={id} className={`section on-${ground}`} aria-labelledby={`${id}-title`}>
       <div className="container">
-        <header className="section-header reveal">
-          <p className="eyebrow">{eyebrow}</p>
-          <h2 id={`${id}-title`}>{title}</h2>
-          {intro && <p className="section-intro">{intro}</p>}
-        </header>
+        <h2 id={`${id}-title`}>{title}</h2>
         {children}
       </div>
     </section>

@@ -1,14 +1,12 @@
 import { TESTIMONIALS } from '../data.ts'
-import { Icon } from '../components/Icon.tsx'
 import { Section } from '../components/Section.tsx'
 
 export function Testimonials() {
   return (
-    <Section id="testimonials" eyebrow="Testimonials" title="What people say">
-      <div className="card-grid">
+    <Section id="testimonials" title="What people say">
+      <div className="quotes">
         {TESTIMONIALS.map((t) => (
-          <figure key={t.quote} className="card testimonial reveal">
-            <Icon name="quote" size={28} className="testimonial-mark" />
+          <figure key={t.quote} className="quote">
             <blockquote>
               <p>{t.quote}</p>
             </blockquote>

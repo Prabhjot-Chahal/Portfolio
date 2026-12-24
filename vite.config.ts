@@ -35,8 +35,8 @@ function portfolioHead(): Plugin {
         `<meta name="twitter:card" content="summary_large_image" />`,
         `<meta name="twitter:title" content="${escape(title)}" />`,
         `<meta name="twitter:description" content="${escape(SITE.description)}" />`,
-        `<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafaf9" />`,
-        `<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0f12" />`,
+        `<meta name="theme-color" media="(prefers-color-scheme: light)" content="#8ed3f5" />`,
+        `<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#103247" />`,
       ]
       // Link previews need full addresses, so these only appear once SITE.url is set
       if (siteUrl) {

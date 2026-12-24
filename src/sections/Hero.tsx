@@ -1,65 +1,58 @@
 import { useState } from 'react'
-import { SITE, SOCIALS } from '../data.ts'
-import { Icon } from '../components/Icon.tsx'
-import { SocialLinks } from '../components/SocialLinks.tsx'
-import { asset, useFileExists } from '../lib/assets.ts'
+import { SITE } from '../data.ts'
+import { BrickStack } from '../components/Bricks.tsx'
+import { asset } from '../lib/assets.ts'
+import { STEPS } from '../lib/steps.ts'
 
-/** The top of the page: who you are, at a glance. */
+/** The top of the page: who you are, and your path so far as numbered building steps. */
 export function Hero() {
   const [photoOk, setPhotoOk] = useState(Boolean(SITE.photo))
-  // The resume button only appears once your PDF is in public/
-  const resumeUrl = asset(SITE.resume)
-  const hasResume = useFileExists(resumeUrl)
 
   return (
-    <section id="top" className="hero" aria-label="Introduction">
-      <div className="container hero-inner">
-        <div className="hero-text reveal">
-          {SITE.availability && (
-            <p className="availability">
-              <span className="pulse" aria-hidden="true" />
-              {SITE.availability}
-            </p>
-          )}
-          <h1>
-            <span className="hero-hello">Hi, I'm</span> {SITE.name}
-          </h1>
-          <p className="hero-headline">{SITE.headline}</p>
-          {SITE.pitch && <p className="hero-pitch">{SITE.pitch}</p>}
-          {SITE.location && (
-            <p className="hero-location">
-              <Icon name="location" size={18} />
-              {SITE.location}
-            </p>
-          )}
-
-          <div className="hero-actions">
-            {hasResume && (
-              <a className="button button-primary" href={resumeUrl} download>
-                <Icon name="download" size={18} />
-                Download resume
-              </a>
-            )}
-            <a className="button button-secondary" href="#contact">
-              Get in touch
-              <Icon name="arrowRight" size={18} />
-            </a>
-          </div>
-
-          <SocialLinks links={SOCIALS} />
-        </div>
-
-        {photoOk && (
-          <div className="hero-photo reveal">
+    <section id="top" className="hero on-sky" aria-label="Introduction">
+      <div className="container">
+        <div className="hero-intro">
+          {photoOk && (
             <img
+              className="hero-photo"
               src={asset(SITE.photo)}
               alt={`Portrait of ${SITE.name}`}
               width={400}
               height={400}
               onError={() => setPhotoOk(false)}
             />
+          )}
+          <div className="hero-name">
+            <h1>{SITE.name}</h1>
+            <p>
+              {SITE.headline}
+              {SITE.location && <span className="hero-location">{SITE.location}</span>}
+            </p>
           </div>
-        )}
+          <div className="callout">
+            {SITE.availability && <p>{SITE.availability}</p>}
+            <a className="button button-ink" href="#contact">
+              Get in touch
+            </a>
+          </div>
+        </div>
+
+        <ol className="steps">
+          {STEPS.map(({ step, title, dates, href }) => (
+            <li key={step}>
+              <a href={href}>
+                <span className="numeral" aria-hidden="true">
+                  {step}
+                </span>
+                <BrickStack count={step} active={step} next={step === STEPS.length} />
+                <span>
+                  <span className="step-title">{title}</span>
+                  <span className="step-dates">{dates}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )

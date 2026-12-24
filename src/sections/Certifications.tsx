@@ -1,35 +1,30 @@
 import { CERTIFICATIONS } from '../data.ts'
-import { Icon } from '../components/Icon.tsx'
 import { Section } from '../components/Section.tsx'
 import { asset } from '../lib/assets.ts'
 
 export function Certifications() {
   return (
-    <Section id="awards" eyebrow="Certifications & awards" title="Recognition">
-      <ul className="card-grid plain-list">
+    <Section id="certifications" title="Certifications">
+      <ul className="certs">
         {CERTIFICATIONS.map((cert) => (
-          <li key={`${cert.name}-${cert.year}`} className="card card-row reveal">
+          <li key={cert.name}>
             {cert.badge ? (
-              <img className="cert-badge" src={asset(cert.badge)} alt="" width={88} height={88} loading="lazy" />
+              <img src={asset(cert.badge)} alt="" width={128} height={128} loading="lazy" />
             ) : (
-              <span className="cert-badge card-icon" aria-hidden="true">
-                <Icon name="award" size={36} />
-              </span>
+              <span className="cert-empty" aria-hidden="true" />
             )}
-            <div>
-              <h3>
-                {cert.link ? (
-                  <a href={cert.link} target="_blank" rel="noopener noreferrer">
-                    {cert.name}
-                  </a>
-                ) : (
-                  cert.name
-                )}
-              </h3>
-              <p className="card-meta">
-                {cert.issuer}  ·  {cert.year}
-              </p>
-            </div>
+            <h3>
+              {cert.link ? (
+                <a href={cert.link} target="_blank" rel="noopener noreferrer">
+                  {cert.name}
+                </a>
+              ) : (
+                cert.name
+              )}
+            </h3>
+            <p className="meta">
+              {cert.issuer}, {cert.year}
+            </p>
           </li>
         ))}
       </ul>
