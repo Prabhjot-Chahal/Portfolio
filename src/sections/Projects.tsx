@@ -30,7 +30,7 @@ function ProjectCard({ project }: { project: Project }) {
         {imageOk && project.image ? (
           <img
             src={asset(project.image)}
-            alt={`Screenshot of ${project.title}`}
+            alt={project.imageAlt ?? `Screenshot of ${project.title}`}
             loading="lazy"
             onError={() => setImageOk(false)}
           />

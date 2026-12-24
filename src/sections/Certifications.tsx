@@ -1,6 +1,7 @@
 import { CERTIFICATIONS } from '../data.ts'
 import { Icon } from '../components/Icon.tsx'
 import { Section } from '../components/Section.tsx'
+import { asset } from '../lib/assets.ts'
 
 export function Certifications() {
   return (
@@ -8,9 +9,13 @@ export function Certifications() {
       <ul className="card-grid plain-list">
         {CERTIFICATIONS.map((cert) => (
           <li key={`${cert.name}-${cert.year}`} className="card card-row reveal">
-            <span className="card-icon" aria-hidden="true">
-              <Icon name="award" />
-            </span>
+            {cert.badge ? (
+              <img className="cert-badge" src={asset(cert.badge)} alt="" width={88} height={88} loading="lazy" />
+            ) : (
+              <span className="cert-badge card-icon" aria-hidden="true">
+                <Icon name="award" size={36} />
+              </span>
+            )}
             <div>
               <h3>
                 {cert.link ? (

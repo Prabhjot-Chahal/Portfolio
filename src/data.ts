@@ -84,6 +84,7 @@ export const SOCIALS: SocialLink[] = [
 // study or do, what you're aiming for, and one strength.
 // "facts" are quick details shown next to it. Use [] to hide them.
 // "education" shows under your paragraphs, one {...} block per school.
+//   "logo" is optional: a picture in public/. Without it, a graduation cap is shown.
 //   "details" is optional: GPA, awards, or relevant courses.
 //   Use [] to hide it.
 // --------------------------------------------------------------
@@ -103,6 +104,7 @@ export const ABOUT: About = {
       degree: 'Bachelor of Science Honours Computer Science with a Minor in UX Design',
       location: 'Waterloo, ON',
       dates: '2021 to 2026',
+      logo: 'laurier-logo.png',
       details: ['Courses: Data Structures & Algorithms, AI, Operating Systems, Databases'],
     },
   ],
@@ -172,6 +174,7 @@ export const EXPERIENCE: Job[] = [
 // and the outcome. "tags" are the tools or topics you used.
 // - image:    a picture in public/ (a 16:9 screenshot works best). Leave it
 //             out and a coloured banner with the title is shown instead.
+// - imageAlt: a short description of the picture for screen readers.
 // - live:     a link to try it. source: a link to the code. Both optional.
 // - featured: true puts it first, in a bigger card. Use it for 1 or 2.
 // --------------------------------------------------------------
@@ -181,6 +184,8 @@ export const PROJECTS: Project[] = [
     year: '2025',
     description:
       'A multi-agent AI decision-support system that streamlines patient discharge by drafting summaries, simplifying medical instructions, and scheduling follow-ups. Built with privacy and security by design: role-based access controls (MD, RN, Clerk), audit logging, and a Gatekeeper Agent as an AI guardrail, aligned with PHIPA/HIPAA. n8n workflows queue automated SMS and email reminders to cut clinician admin work and improve patient communication.',
+    image: 'projects/hospital-discharge.jpg', // stand-in stock photo (Vitaly Gariev, Unsplash). Swap for a real screenshot.
+    imageAlt: 'A doctor showing a patient information on a tablet',
     tags: ['Python', 'JavaScript', 'HTML/CSS', 'MySQL', 'n8n', 'Multi-agent AI'],
     // source: 'https://github.com/Prabhjot-Chahal/REPO-NAME', // add if the repo is public
     featured: true,
@@ -190,6 +195,8 @@ export const PROJECTS: Project[] = [
     year: '2026',
     description:
       'A hardened, fully headless Ubuntu server. SSH uses key-based authentication only, with password logins turned off. A self-hosted Docker service (Navidrome) is reachable from my phone over an encrypted Tailscale (WireGuard) VPN, with no ports exposed to the internet. Separate admin and standard accounts enforce least privilege. I also restored lost IPv4 connectivity by fixing a misconfigured NetworkManager profile and removing conflicting netplan profiles, then set a DHCP reservation so the server keeps a stable IP across reboots.',
+    image: 'projects/homelab-substreamer.jpg',
+    imageAlt: 'The Substreamer mobile app streaming music from my home server',
     tags: ['Ubuntu Linux', 'SSH', 'Docker', 'Tailscale VPN', 'NetworkManager', 'RBAC'],
     // source: 'https://github.com/Prabhjot-Chahal/REPO-NAME', // add if you have a write-up or repo
   },
@@ -200,12 +207,14 @@ export const PROJECTS: Project[] = [
 // Nice to have, but not required. Use [] to hide any of them.
 // --------------------------------------------------------------
 
-// Certifications and awards. "link" is optional.
+// Certifications and awards. "link" and "badge" (a picture in public/) are optional.
+// Without a badge, a medal icon is shown.
 export const CERTIFICATIONS: Certification[] = [
+  // The Security+ badge says "CERTIFIED", so once you pass, add:  badge: 'badges/security-plus.png'
   { name: 'CompTIA Security+', issuer: 'CompTIA', year: 'In progress' },
-  { name: 'Microsoft Certified: Azure Fundamentals (AZ-900)', issuer: 'Microsoft', year: '2026' },
-  { name: 'Microsoft Certified: Azure AI Fundamentals (AI-900)', issuer: 'Microsoft', year: '2026' },
-  { name: 'Jamf Certified Associate', issuer: 'Jamf', year: '2026' },
+  { name: 'Microsoft Certified: Azure Fundamentals (AZ-900)', issuer: 'Microsoft', year: '2026', badge: 'badges/az-900.png' },
+  { name: 'Microsoft Certified: Azure AI Fundamentals (AI-900)', issuer: 'Microsoft', year: '2026', badge: 'badges/ai-900.png' },
+  { name: 'Jamf Certified Associate', issuer: 'Jamf', year: '2026', badge: 'badges/jamf-associate.png' },
 ]
 
 // Quotes from professors, managers, or teammates.

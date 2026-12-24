@@ -1,6 +1,7 @@
 import { ABOUT } from '../data.ts'
 import { Icon } from '../components/Icon.tsx'
 import { Section } from '../components/Section.tsx'
+import { asset } from '../lib/assets.ts'
 
 export function About() {
   return (
@@ -19,9 +20,13 @@ export function About() {
               <ul className="education-list">
                 {ABOUT.education.map((school) => (
                   <li key={`${school.school}-${school.dates}`} className="education-item">
-                    <span className="card-icon" aria-hidden="true">
-                      <Icon name="graduation" />
-                    </span>
+                    {school.logo ? (
+                      <img className="education-logo" src={asset(school.logo)} alt="" />
+                    ) : (
+                      <span className="card-icon" aria-hidden="true">
+                        <Icon name="graduation" />
+                      </span>
+                    )}
                     <div>
                       <p className="education-school">{school.school}</p>
                       <p className="card-subtitle">{school.degree}</p>

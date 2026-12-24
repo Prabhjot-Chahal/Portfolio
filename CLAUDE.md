@@ -1,0 +1,3 @@
+- Use `pnpm install` to install packages, not npm or yarn.
+- Use pnpm for package commands, since the project pins it in `packageManager`.
+- Put site content in `src/data.ts`, not in `src/App.tsx`.

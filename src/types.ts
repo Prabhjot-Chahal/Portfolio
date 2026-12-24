@@ -51,6 +51,7 @@ export type Project = {
   year: string
   description: string
   image?: string
+  imageAlt?: string
   tags: string[]
   live?: string
   source?: string
@@ -62,10 +63,11 @@ export type School = {
   degree: string
   location?: string
   dates: string
+  logo?: string
   details?: string[]
 }
 
-export type Certification = { name: string; issuer: string; year: string; link?: string }
+export type Certification = { name: string; issuer: string; year: string; link?: string; badge?: string }
 
 export type Testimonial = { quote: string; name: string; role: string }
 
