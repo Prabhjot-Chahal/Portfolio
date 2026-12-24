@@ -49,10 +49,10 @@ export const SITE: Site = {
   email: 'prabhjot.c100@gmail.com', // used by the "Get in touch" and "Email me" buttons
 
   // For search engines and link previews (LinkedIn, Slack, iMessage, ...)
-  url: '', // your live site address once it's online, e.g. "https://yourname.dev"
+  url: 'https://prabhjotchahal.vercel.app', // your live site address once it's online, e.g. "https://yourname.dev"
   description: 'Portfolio of Prabhjot Singh Chahal: projects, experience, and how to get in touch.',
   socialImage: 'og-image.png', // a 1200 x 630 picture in public/ shown in link previews
-  favicon: '', // the little icon in the browser tab: an emoji, a file in public/ like "favicon.png", or "" for none
+  favicon: '👋', // the little icon in the browser tab: an emoji, a file in public/ like "favicon.png", or "" for none
 }
 
 // --------------------------------------------------------------
