@@ -28,7 +28,7 @@ function portfolioHead(): Plugin {
         `<title>${escape(title)}</title>`,
         `<meta name="description" content="${escape(SITE.description)}" />`,
         `<meta name="author" content="${escape(SITE.name)}" />`,
-        `<link rel="icon" href="${escape(favicon)}" />`,
+        ...(SITE.favicon ? [`<link rel="icon" href="${escape(favicon)}" />`] : []),
         `<meta property="og:type" content="website" />`,
         `<meta property="og:title" content="${escape(title)}" />`,
         `<meta property="og:description" content="${escape(SITE.description)}" />`,

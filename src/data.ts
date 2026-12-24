@@ -52,7 +52,7 @@ export const SITE: Site = {
   url: '', // your live site address once it's online, e.g. "https://yourname.dev"
   description: 'Portfolio of Prabhjot Singh Chahal: projects, experience, and how to get in touch.',
   socialImage: 'og-image.png', // a 1200 x 630 picture in public/ shown in link previews
-  favicon: '👋', // the little icon in the browser tab: an emoji, or a file in public/ like "favicon.png"
+  favicon: '', // the little icon in the browser tab: an emoji, a file in public/ like "favicon.png", or "" for none
 }
 
 // --------------------------------------------------------------
