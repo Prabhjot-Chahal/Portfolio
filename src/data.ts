@@ -60,8 +60,8 @@ export const SITE: Site = {
 // Colours are hex codes. Pick one you like at https://coolors.co
 // --------------------------------------------------------------
 export const THEME: Theme = {
-  accent: '#E4572E', // buttons, links and highlights in light mode
-  accentDark: '#FF7A50', // the same colour, a bit brighter, for dark mode
+  accent: '#0077B6', // buttons, links and highlights in light mode
+  accentDark: '#0077B6', // the colour for dark mode (a brighter shade is easier to read on black)
   mode: 'system', // "system" follows the visitor's device, or force "light" / "dark"
   font: 'sans', // "sans", "serif", or "mono"
 }
