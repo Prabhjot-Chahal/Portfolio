@@ -61,7 +61,7 @@ export const SITE: Site = {
 // --------------------------------------------------------------
 export const THEME: Theme = {
   accent: '#0077B6', // buttons, links and highlights in light mode
-  accentDark: '#0077B6', // the colour for dark mode (a brighter shade is easier to read on black)
+  accentDark: '#00A0E0', // the colour for dark mode (a brighter shade is easier to read on black)
   mode: 'system', // "system" follows the visitor's device, or force "light" / "dark"
   font: 'sans', // "sans", "serif", or "mono"
 }
