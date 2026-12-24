@@ -82,25 +82,22 @@ export const SOCIALS: SocialLink[] = [
 // study or do, what you're aiming for, and one strength.
 // "facts" are quick details shown next to it. Use [] to hide them.
 // "education" shows under your paragraphs, one {...} block per school.
-//   "logo" is optional: a picture in public/. Without it, a graduation cap is shown.
-//   "details" is optional: GPA, awards, or relevant courses.
+//   "courses" is optional: each one is printed on a brick.
+//   "details" is optional: extra lines such as GPA or awards.
 //   Use [] to hide it.
 // --------------------------------------------------------------
 export const ABOUT: About = {
   paragraphs: [
     "Outside of work I'm building personal projects such as my Homelab, playing sports, and exploring nature. I also enjoy learning new skills and technologies, and sharing my knowledge with others.",
   ],
-  facts: [
-    { label: 'Focus', value: 'Cloud Engineering & Cyber Security' },
-  ],
+  facts: [],
   education: [
     {
       school: 'Wilfrid Laurier University',
       degree: 'Bachelor of Science Honours Computer Science with a Minor in UX Design',
       location: 'Waterloo, ON',
       dates: '2021 to 2026',
-      logo: 'laurier-logo.png',
-      details: ['Courses: Data Structures & Algorithms, AI, Operating Systems, Databases'],
+      courses: ['Data Structures & Algorithms', 'AI', 'Operating Systems', 'Databases'],
     },
   ],
 }

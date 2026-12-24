@@ -65,7 +65,7 @@ export type School = {
   degree: string
   location?: string
   dates: string
-  logo?: string
+  courses?: string[]
   details?: string[]
 }
 

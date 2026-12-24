@@ -1,7 +1,7 @@
 import { ABOUT, SITE } from '../data.ts'
 import { Section } from '../components/Section.tsx'
 import { BrickStack } from '../components/Bricks.tsx'
-import { asset } from '../lib/assets.ts'
+import { Parts } from '../components/Parts.tsx'
 import { schoolStep } from '../lib/steps.ts'
 
 export function About() {
@@ -21,21 +21,21 @@ export function About() {
         </div>
         {ABOUT.education.map((school, i) => (
           <div key={school.school} className="school">
-            <div className="school-step">
+            <header>
               <span className="numeral" aria-hidden="true">
                 {schoolStep(i)}
               </span>
+              <h3>{school.school}</h3>
               <BrickStack count={schoolStep(i)} active={schoolStep(i)} />
-            </div>
-            {school.logo && <img src={asset(school.logo)} alt="" width={576} height={173} loading="lazy" />}
-            <h3>{school.school}</h3>
-            <p>{school.degree}</p>
+            </header>
+            <p className="school-degree">{school.degree}</p>
             <p className="meta">{[school.dates, school.location].filter(Boolean).join(', ')}</p>
             {school.details?.map((d) => (
               <p key={d} className="meta">
                 {d}
               </p>
             ))}
+            {school.courses && <Parts items={school.courses} label="Courses" step={schoolStep(i)} />}
           </div>
         ))}
       </div>
