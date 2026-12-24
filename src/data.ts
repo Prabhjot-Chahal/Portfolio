@@ -147,9 +147,11 @@ export const EXPERIENCE: Job[] = [
     location: 'Waterloo, ON',
     dates: 'Jan 2025 to Dec 2025',
     points: [
-      'Planned and executed tech events for 200+ attendees, from logistics through day-of operations.',
+      'Delivered ~15 events in a semester despite last-minute room and budget changes by working out solutions with school management and the finance team and keeping attendees informed.',
+      'Brought together 200+ attendees across alumni speaker nights, course-prep workshops and group study sessions by helping lead a 6-person events team.',
+      'Grew event attendance enough to earn a larger food budget the next semester by meeting with 6 outreach members to build our social media presence.',
     ],
-    highlights: ['200+ attendees'],
+    highlights: ['~15 events', '200+ attendees', '6-person events team', 'larger food budget'],
   },
   {
     role: 'IT Support Specialist',
