@@ -88,7 +88,6 @@ export const SOCIALS: SocialLink[] = [
 // --------------------------------------------------------------
 export const ABOUT: About = {
   paragraphs: [
-    "I'm a Computer Science graduate who likes building things people actually use. Most of my projects start with a small annoyance in my own life and end with new tools and stories that help others.",
     "Outside of work I'm building personal projects such as my Homelab, playing sports, and exploring nature. I also enjoy learning new skills and technologies, and sharing my knowledge with others.",
   ],
   facts: [

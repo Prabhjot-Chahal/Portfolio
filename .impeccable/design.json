@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T09:23:45.204698+00:00",
+  "title": "Design System: Prabhjot Singh Chahal portfolio",
+  "extensions": {
+    "colorMeta": {
+      "sky": {
+        "role": "neutral",
+        "displayName": "Sky",
+        "canonical": "#8ed3f5",
+        "tonalRamp": [
+          "#102e3d",
+          "#0b557a",
+          "#107cb2",
+          "#14a1e6",
+          "#48b8ef",
+          "#7cccf3",
+          "#b4e2f8",
+          "#ebf5fa"
+        ]
+      },
+      "page": {
+        "role": "neutral",
+        "displayName": "Page",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#616161",
+          "#7d7d7d",
+          "#9c9c9c",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#111111",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#616161",
+          "#7d7d7d",
+          "#9c9c9c",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "soft-ink": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#28434f",
+        "tonalRamp": [
+          "#1d2a2f",
+          "#2d4b58",
+          "#416d81",
+          "#548da6",
+          "#7ba8bc",
+          "#a0c1cf",
+          "#c9dbe4",
+          "#eff3f5"
+        ]
+      },
+      "brick-yellow": {
+        "role": "primary",
+        "displayName": "Brick Yellow",
+        "canonical": "#FFD02E",
+        "tonalRamp": [
+          "#41350b",
+          "#856700",
+          "#c29600",
+          "#fac200",
+          "#ffd238",
+          "#ffdf70",
+          "#ffedad",
+          "#fbf7e9"
+        ]
+      },
+      "brick-blue": {
+        "role": "primary",
+        "displayName": "Brick Blue",
+        "canonical": "#2F6FE0",
+        "tonalRamp": [
+          "#12213a",
+          "#113573",
+          "#194da9",
+          "#2063d9",
+          "#5287e5",
+          "#83a9ec",
+          "#b8cef4",
+          "#ecf0f9"
+        ]
+      },
+      "brick-green": {
+        "role": "primary",
+        "displayName": "Brick Green",
+        "canonical": "#1FA35B",
+        "tonalRamp": [
+          "#143825",
+          "#156f3e",
+          "#1fa35b",
+          "#28d275",
+          "#58df95",
+          "#87e8b3",
+          "#baf2d4",
+          "#ecf8f2"
+        ]
+      },
+      "brick-red": {
+        "role": "primary",
+        "displayName": "Brick Red",
+        "canonical": "#D62B22",
+        "tonalRamp": [
+          "#3a1513",
+          "#721712",
+          "#a7221b",
+          "#d82b22",
+          "#e45b53",
+          "#eb8984",
+          "#f4bcb9",
+          "#f9ecec"
+        ]
+      },
+      "built-brick": {
+        "role": "neutral",
+        "displayName": "Built Brick",
+        "canonical": "#f7fbfd",
+        "tonalRamp": [
+          "#162c36",
+          "#1b506a",
+          "#27749b",
+          "#3296c8",
+          "#60afd7",
+          "#8dc6e2",
+          "#bedeef",
+          "#edf4f8"
+        ]
+      },
+      "base-plate": {
+        "role": "neutral",
+        "displayName": "Base Plate",
+        "canonical": "#dfe9ee",
+        "tonalRamp": [
+          "#1e292e",
+          "#2e4957",
+          "#436b7f",
+          "#578aa3",
+          "#7da6ba",
+          "#a2bfcd",
+          "#cadae3",
+          "#f0f3f5"
+        ]
+      },
+      "night-sky": {
+        "role": "neutral",
+        "displayName": "Night Sky",
+        "canonical": "#103247",
+        "tonalRamp": [
+          "#152a37",
+          "#184c6c",
+          "#246f9e",
+          "#2e90cc",
+          "#5daada",
+          "#8ac2e5",
+          "#bcdcf0",
+          "#edf4f8"
+        ]
+      },
+      "night-page": {
+        "role": "neutral",
+        "displayName": "Night Page",
+        "canonical": "#0a1f2c",
+        "tonalRamp": [
+          "#152a37",
+          "#194c6c",
+          "#246f9e",
+          "#2e8fcc",
+          "#5daada",
+          "#8bc2e5",
+          "#bddcf0",
+          "#edf4f8"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#eef7fc",
+        "tonalRamp": [
+          "#142c39",
+          "#145071",
+          "#1d74a5",
+          "#2596d4",
+          "#56afe1",
+          "#86c6ea",
+          "#badef3",
+          "#ecf4f8"
+        ]
+      },
+      "night-finale": {
+        "role": "neutral",
+        "displayName": "Night Finale",
+        "canonical": "#174a66",
+        "tonalRamp": [
+          "#152b37",
+          "#184e6c",
+          "#24739e",
+          "#2e94cc",
+          "#5daeda",
+          "#8ac5e5",
+          "#bcdef0",
+          "#edf4f8"
+        ]
+      },
+      "night-outline": {
+        "role": "neutral",
+        "displayName": "Night Outline",
+        "canonical": "#06121a",
+        "tonalRamp": [
+          "#0a1f2c",
+          "#12364d",
+          "#1b4f70",
+          "#246891",
+          "#4d93bd",
+          "#7db4d4",
+          "#b0d2e5",
+          "#e8f2f8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Roles, projects and skill groups."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text and lists."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Step numbers."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Opening lines."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Step names, companies and workflow bricks."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons and parts."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "brick-drop",
+        "value": "0.6s cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "New bricks drop in once on load."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "480px",
+        "value": "480px"
+      },
+      {
+        "name": "720px",
+        "value": "720px"
+      },
+      {
+        "name": "860px",
+        "value": "860px"
+      },
+      {
+        "name": "900px",
+        "value": "900px"
+      },
+      {
+        "name": "1080px",
+        "value": "1080px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Resume button",
+      "kind": "button",
+      "refersTo": "button-resume",
+      "description": "The resume download in the menu.",
+      "html": "<button class=\"ds-resume\">Download resume</button>",
+      "css": ".ds-resume{font:700 17px Rubik,sans-serif;min-height:48px;padding:10px 20px;border:3px solid #111;cursor:pointer;background:#d62b22;color:#fff}.ds-resume:hover{background:#fff;color:#111}.ds-resume:focus-visible{outline:4px solid #111;outline-offset:3px}.ds-resume:active{translate:0 2px}"
+    },
+    {
+      "name": "Ink button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Getting in touch.",
+      "html": "<button class=\"ds-ink\">Get in touch</button>",
+      "css": ".ds-ink{font:700 17px Rubik,sans-serif;min-height:48px;padding:10px 20px;border:3px solid #111;cursor:pointer;background:#111;color:#fff}.ds-ink:hover{background:#fff;color:#111}.ds-ink:focus-visible{outline:4px solid #111;outline-offset:3px}.ds-ink:active{translate:0 2px}"
+    },
+    {
+      "name": "Line button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary actions.",
+      "html": "<button class=\"ds-line\">Copy email</button>",
+      "css": ".ds-line{font:700 17px Rubik,sans-serif;min-height:48px;padding:10px 20px;border:3px solid #111;cursor:pointer;background:transparent;color:#111}.ds-line:hover{background:#111;color:#fff}.ds-line:focus-visible{outline:4px solid #111;outline-offset:3px}.ds-line:active{translate:0 2px}"
+    },
+    {
+      "name": "Part",
+      "kind": "chip",
+      "refersTo": "part",
+      "description": "A tool or skill on a brick.",
+      "html": "<span class=\"ds-part\">Python</span>",
+      "css": ".ds-part{display:inline-block;font:600 17px Rubik,sans-serif;padding:6px 14px;border:2.5px solid #111;background:#d62b22;color:#fff}"
+    },
+    {
+      "name": "Brick",
+      "kind": "custom",
+      "refersTo": "part",
+      "description": "One brick, drawn in three shades.",
+      "html": "<svg class=\"ds-brick\" viewBox=\"-46 -34 92 88\"><polygon points=\"-43.3,25.0 0.0,50.0 0.0,20.0 -43.3,-5.0\" fill=\"#b4241d\"/><polygon points=\"43.3,25.0 0.0,50.0 0.0,20.0 43.3,-5.0\" fill=\"#8d1c16\"/><polygon points=\"0.0,-30.0 43.3,-5.0 0.0,20.0 -43.3,-5.0\" fill=\"#d62b22\"/></svg>",
+      "css": ".ds-brick{width:110px;stroke:#111;stroke-width:2.5;stroke-linejoin:round}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Building Instructions",
+    "overview": "The page is a brick instruction booklet. Each role is a numbered step that adds one coloured brick to the same stack, and the next brick is already waiting. Pages alternate between sky blue and white, and end on yellow.",
+    "keyCharacteristics": [
+      "Numbered steps, oldest at 1",
+      "Flat colour with black outlines",
+      "One typeface, very heavy at large sizes"
+    ],
+    "rules": [
+      {
+        "name": "The New Piece Rule",
+        "body": "In a stack, only the brick being talked about is in colour. The rest look already built.",
+        "section": "colors"
+      },
+      {
+        "name": "The Readable Brick Rule",
+        "body": "Text on a brick is black or white, whichever reads better. `src/lib/theme.ts` chooses, so green gets black.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do give a new role the next brick by adding it to `EXPERIENCE` in `src/data.ts`.",
+      "Do use the dashed outline only for things still to come, such as Security+.",
+      "Do check both light and dark mode after changing a colour."
+    ],
+    "donts": [
+      "Don't put drop shadows, gradients or rounded cards on the page.",
+      "Don't colour a brick that isn't the one being described.",
+      "Don't add small labels above section headings."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "1b86e4f69d7794881330dfe6de7f3ab1826f99188c42d88f2b10fb24871d6114"
+  }
+}
