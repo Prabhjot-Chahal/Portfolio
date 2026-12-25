@@ -263,5 +263,5 @@ export const WRITING: Writing[] = [
 export const CONTACT: Contact = {
   heading: "Let's work together",
   message:
-    "I'm looking for new-grad & full-time roles in cloud engineering and cyber security. The best way to reach me is by email, but you can also connect on LinkedIn.",
+    "I'm looking for new-grad & full-time roles in cloud engineering, cyber security, and AI Implementation. The best way to reach me is by email, but you can also connect on LinkedIn.",
 }
